@@ -79,8 +79,8 @@ const FLOORS = [
     control: 'VERSION FLOOR ONLY — ajv runs it on our behalf while validating tool schemas',
   },
   {
-    name: 'hono', path: ['hono'], floor: '4.13.26',
-    advisory: 'GHSA-8j4g-w8fx-2239 (ReDoS in CORS middleware) + GHSA-crvj-82cr-hjcx (query fragment differential) + GHSA-g6gw-c38x-mqfc (parseBody nesting exhaustion) + GHSA-gqvv-2mrq-wpjv (SSG traversal) + GHSA-hxh3-vqpv-xpqv (hono/jsx boundary component XSS) + GHSA-4m76-xfj5-7975 (mount path middleware bypass) + GHSA-h7mg-cq63-vhpq (RegExpRouter middleware skip) + GHSA-46wx-v44x-9hh2 (csrf text/ping) + GHSA-4h7h-rv7c-7m2v (form validator skip) + GHSA-3gg2-335m-rxc6 (css helper HTML injection) + GHSA-fchq-xxfc-3c5m (Host header path confusion)',
+    name: 'hono', path: ['hono'], floor: '4.13.28',
+    advisory: 'GHSA-8j4g-w8fx-2239 (ReDoS in CORS middleware) + GHSA-crvj-82cr-hjcx (query fragment differential) + GHSA-g6gw-c38x-mqfc (parseBody nesting exhaustion) + GHSA-gqvv-2mrq-wpjv (SSG traversal) + GHSA-hxh3-vqpv-xpqv (hono/jsx boundary component XSS) + GHSA-4m76-xfj5-7975 (mount path middleware bypass) + GHSA-h7mg-cq63-vhpq (RegExpRouter middleware skip) + GHSA-46wx-v44x-9hh2 (csrf text/ping) + GHSA-4h7h-rv7c-7m2v (form validator skip) + GHSA-3gg2-335m-rxc6 (css helper HTML injection) + GHSA-fchq-xxfc-3c5m (Host header path confusion) + GHSA-mw99-gmf7-9h45 + GHSA-c3fr-c59r-vjqg + GHSA-fp85-3h2p-83r3',
     control: 'VERSION FLOOR ONLY — the SDK serves the HTTP+SSE transport with it',
   },
   {
