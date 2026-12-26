@@ -937,7 +937,7 @@ test("dependency hardening expires closed before touching dependency state", asy
       packageRoot: "/path-that-must-not-be-read",
       now: Date.parse(HARDENING_POLICY.expiresAt),
     }),
-    /expired after 2026-11-24/,
+    /expired after 2027-01-26/,
   );
 });
 
