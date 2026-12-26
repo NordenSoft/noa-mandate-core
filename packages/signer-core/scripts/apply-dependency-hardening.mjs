@@ -97,8 +97,8 @@ const DEFAULT_PACKAGE_ROOT = pathResolve(SCRIPT_DIR, "..");
 export const HARDENING_POLICY = Object.freeze({
   id: "NOA-NOBLE-POSTLOAD-STATE-ISOLATION-2026-08-24",
   owner: "NOA Trust security maintainers",
-  reviewBy: "2026-11-24",
-  expiresAt: "2026-11-25T00:00:00.000Z",
+  reviewBy: "2027-01-26",
+  expiresAt: "2027-01-27T00:00:00.000Z",
   replacementCondition:
     "Remove only after supported upstream releases isolate the same state and every retained-reference regression passes without this patch.",
 });
