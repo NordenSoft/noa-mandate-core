@@ -813,15 +813,15 @@ const LEGACY_PUBLISHER_WORKFLOWS = ["publish.yml", "publish-mcp.yml", "publish-t
 // A partial lexer cannot safely decide which hash begins YAML prose, so this quarantine ignores
 // nothing. Any material or prose change requires explicit re-review of the whole tiny workflow.
 const CLOSED_WORKFLOW_SHA256 = Object.freeze({
-  "boundary.yml": "9d6d71d871acd5e4bc66e93ede918459620dae37b426b985af66087afc9b7022",
+  "boundary.yml": "5af1366035470bc9bd2b13dbf470f5ab03346622456304fdcb779b5e2e273f08",
   "publish.yml": "95a5c267c674326e90ca97b1abe8c9b5b1628b7ca05a820851bbdb852795d5c3",
   "publish-mcp.yml": "7a38cf1cd331d2a61a2890f1430b422996e7c85d7aa892a18c2a8760bbcbc0e7",
   "publish-tsa.yml": "91745dac92651660718868884d203af96f7bcc42f5986ce9f319087c4b38716e",
   // The release controller is pinned whole as well; its controls are ALSO measured structurally
   // below, because a digest alone would make every knockout arm on the file vacuous.
-  "release-npm-noa-receipt.yml": "de3b65023c12afe690f5660bd07d3e1096caef78b9a2abdff0e1de673df89631",
+  "release-npm-noa-receipt.yml": "39c652c441f3a5bee1e59c74c2d5adc65e2116fee64c22fb27ece078bea8cdcd",
   // The MCP release controller is pinned whole the same way, and measured structurally below.
-  "release-npm-mcp.yml": "59cd5f51197a38ba63eb05009392c2f0788a21cbf89f81a6941eced812b4f0e1",
+  "release-npm-mcp.yml": "28890883a761a86784c8f0287aa5ee8aa3c9807a19981f6b3b7cfc67562653c1",
 });
 
 // Only LF is a line separator in the canonical production representation. Reject every other
@@ -2919,7 +2919,7 @@ check("MCP release controller stage refuses a dependency that is not a plain reg
 function releaseControllerMutations(base, fileExpression, expandedFileExpression) {
   // Mutation subjects are the file's literal text, version comments included.
   const CHECKOUT_TEXT = `${RELEASE_CHECKOUT} # v7.0.1`;
-  const SETUP_NODE_TEXT = `${RELEASE_SETUP_NODE} # v7.1.0`;
+  const SETUP_NODE_TEXT = `${RELEASE_SETUP_NODE} # v7.2.0`;
   const setupNodeStep = [
     `      - uses: ${SETUP_NODE_TEXT}`,
     "        with:",
