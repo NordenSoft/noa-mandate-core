@@ -9,6 +9,8 @@ import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { x25519 } from "@noble/curves/ed25519.js";
+
 import {
   assertDirectoryUnchanged,
   nonBlockingOpenFlag,
@@ -935,10 +937,55 @@ test("dependency hardening expires closed before touching dependency state", asy
     hardenDependencies({
       checkOnly: true,
       packageRoot: "/path-that-must-not-be-read",
-      now: Date.parse(HARDENING_POLICY.expiresAt),
+      now: Date.parse("2027-03-28T00:00:00.000Z"),
     }),
-    /expired after 2027-01-26/,
+    /expired after 2027-03-27/,
   );
+  // One millisecond earlier the date admits the run, and the missing package root is what stops it.
+  await assert.rejects(
+    hardenDependencies({
+      checkOnly: true,
+      packageRoot: "/path-that-must-not-be-read",
+      now: Date.parse("2027-03-28T00:00:00.000Z") - 1,
+    }),
+    /node_modules does not exist/,
+  );
+});
+
+test("the installed X25519 calculation follows upstream 2.5.0", async () => {
+  const source = await readFile(
+    join(PACKAGE_ROOT, "node_modules", "@noble", "curves", "abstract", "montgomery.js"), "utf8");
+  const start = source.indexOf("function montgomeryLadder(");
+  const end = source.indexOf("for (let t = ", start);
+  assert.ok(start !== -1 && end > start, "the X25519 ladder moved; this assertion is now vacuous");
+  // Both forms give the same output, so only the installed source can show which one is in use.
+  const assignments = source.slice(start, end).match(/^\s*const x_1 = .*$/gmu) ?? [];
+  assert.deepEqual(assignments.map((line) => line.trim()), ["const x_1 = P + u;"],
+    "the X25519 ladder no longer uses the upstream 2.5.0 form");
+});
+
+test("the installed X25519 gives the RFC 7748 answers", () => {
+  const bytes = (hex) => Uint8Array.from(Buffer.from(hex, "hex"));
+  const hex = (value) => Buffer.from(value).toString("hex");
+  // Section 5.2, single multiplications.
+  for (const [scalar, u, expected] of [
+    ["a546e36bf0527c9d3b16154b82465edd62144c0ac1fc5a18506a2244ba449ac4",
+      "e6db6867583030db3594c1a424b15f7c726624ec26b3353b10a903a6d0ab1c4c",
+      "c3da55379de9c6908e94ea4df28d084f32eccf03491c71f754b4075577a28552"],
+    ["4b66e9d4d1b4673c5ad22691957d6af5c11b6421e0ea01d42ca4169e7918ba0d",
+      "e5210f12786811d3f4b7959d0538ae2c31dbe7106fc03c3efc4cd549c715a493",
+      "95cbde9476e8907d7aade45cb4b873f88b595a68799fa152e6f8f7647aac7957"],
+  ]) {
+    assert.equal(hex(x25519.scalarMult(bytes(scalar), bytes(u))), expected);
+  }
+  // Section 5.2, iterated from the base point u = 9.
+  let k = bytes("0900000000000000000000000000000000000000000000000000000000000000");
+  let u = k;
+  for (let i = 1; i <= 1000; i++) {
+    [k, u] = [x25519.scalarMult(k, u), k];
+    if (i === 1) assert.equal(hex(k), "422c8e7a6227d7bca1350b3e2bb7279f7897b87bb6854b783c60e80311ae3079");
+  }
+  assert.equal(hex(k), "684cf59ba83309552800ef566f2f4d3c1c3887c49360e3875f2eb94d99532c51");
 });
 
 test("dependency hardening rejects drift in patched and otherwise-unlisted bundled files", async () => {
