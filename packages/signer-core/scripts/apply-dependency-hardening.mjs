@@ -97,8 +97,8 @@ const DEFAULT_PACKAGE_ROOT = pathResolve(SCRIPT_DIR, "..");
 export const HARDENING_POLICY = Object.freeze({
   id: "NOA-NOBLE-POSTLOAD-STATE-ISOLATION-2026-08-24",
   owner: "NOA Trust security maintainers",
-  reviewBy: "2027-01-26",
-  expiresAt: "2027-01-27T00:00:00.000Z",
+  reviewBy: "2027-03-27",
+  expiresAt: "2027-03-28T00:00:00.000Z",
   replacementCondition:
     "Remove only after supported upstream releases isolate the same state and every retained-reference regression passes without this patch.",
 });
@@ -209,7 +209,7 @@ const PATCHES = Object.freeze([
     version: "2.4.0",
     relativePath: "abstract/montgomery.js",
     beforeSha256: "cdafa8816dad5a24475ec51952c5f71fdd5d1b46880ab982694c4f8ff605fc46",
-    afterSha256: "0bd13de0498f73178e1286bbfaadc404c2fa90624abd669fa938a277d36d0600",
+    afterSha256: "dfc18b6996cb0858212bb6c7b94c588d7dc1e98a2306e5ef222ff547f9529308",
     replacements: [
       {
         before: "    const lowOrderU = new Set(is25519",
@@ -217,6 +217,13 @@ const PATCHES = Object.freeze([
           "    // Primitive BigInt entries in a frozen array cannot be added/removed after module load.",
           "    // Use direct indexed comparisons below so no replaceable collection method receives it.",
           "    const lowOrderU = Object.freeze(is25519",
+        ).trimEnd(),
+      },
+      {
+        before: "        const x_1 = u;",
+        after: lines(
+          "        // Follow upstream 2.5.0: use the full-width representative of the same field element.",
+          "        const x_1 = P + u;",
         ).trimEnd(),
       },
       {
@@ -649,7 +656,7 @@ export const HARDENED_ARTIFACT_PATHS = Object.freeze(
  */
 export const HARDENED_PACKAGE_TREES = Object.freeze([
   Object.freeze({ packageName: "@noble/ciphers", version: "2.4.0", files: 33, sha256: "8ea3f6664565fed4de4e81324c7cab8f518403ec8045d8d3cd4049b011b0bec3" }),
-  Object.freeze({ packageName: "@noble/curves", version: "2.4.0", files: 72, sha256: "d2c55a58d88e1cd7665aabf4a27cd4fea422ac8fd1403241706a4f560a45bb87" }),
+  Object.freeze({ packageName: "@noble/curves", version: "2.4.0", files: 72, sha256: "708dcd1ed2d5a30cf72d5f98578bfcd5e7799b924f3cbfe654db06622fa6ffb0" }),
   Object.freeze({ packageName: "@noble/hashes", version: "2.4.0", files: 60, sha256: "d25a595c6b419311c6c16a0c9dcabd6587f8597072603916b5056b3ebfebcf71" }),
 ]);
 
