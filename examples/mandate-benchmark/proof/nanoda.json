@@ -1,0 +1,15 @@
+{
+  "use_stdin": true,
+  "num_threads": 1,
+  "permitted_axioms": [
+    "Quot.sound",
+    "Classical.choice",
+    "propext"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "unsafe_permit_all_axioms": false,
+  "print_success_message": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_to_stdout": true
+}

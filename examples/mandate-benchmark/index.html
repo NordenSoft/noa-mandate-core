@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Decision benchmark · NOA Mandate</title>
+  <meta name="description" content="Try three examples or check your system on 140 fictional situations. Your answers stay on this device.">
+  <style>
+  :root{
+    color-scheme:dark; --bg:#0a0b0d; --pane:#101216; --card:#14171c; --edge:#2b3038;
+    --ink:#f4f6f8; --muted:#aab3bd; --allow:#3df58f; --hold:#ffb443; --bad:#ff8f99; --note:#aab6ff
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  header,main,footer{width:min(1020px,100% - 56px);margin-inline:auto}
+  header,.row,.logo,.tags,.foot,.switch,.actions,.step,.choice,.meta,.stat{display:flex;align-items:center}
+  header,.row,.foot,.stat{justify-content:space-between}
+  main{padding-block:clamp(34px,5vw,56px) 24px}
+  header{height:80px;border-bottom:1px solid var(--edge)}
+  .logo{gap:12px;font-weight:720;font-size:20px;letter-spacing:-.7px;color:inherit;text-decoration:none}
+  .seal{width:32px;height:32px;background:#0e2a1d;border:1px solid #1f9d5c;border-radius:7px;display:grid;place-items:center}
+  .seal::before{content:"";width:11px;height:11px;border-radius:3px;background:var(--allow)}
+  .switch{gap:4px;padding:3px;border:1px solid var(--edge);border-radius:11px}
+  .switch button{padding:5px 12px;border:0;background:transparent;font-size:13px;font-weight:600;color:var(--muted)}
+  .switch button[aria-pressed=true]{color:var(--ink);background:#262a32;border-radius:7px}
+  .meta{gap:20px}.meta small{font-size:13px}
+  a{color:inherit;text-underline-offset:4px}
+  small,p,footer,.muted{color:var(--muted)}
+  .eyebrow{font-size:12px;font-weight:650;line-height:1.55;letter-spacing:1.75px;color:var(--allow);text-transform:uppercase}
+  h1,h2,h3,p{margin:0;text-wrap:pretty}
+  h1{font-size:clamp(38px,5vw,54px);line-height:1.09;letter-spacing:-.045em;margin:12px 0 16px;font-weight:720;text-wrap:balance}
+  h2{font-size:clamp(22px,2.4vw,27px);line-height:1.22;letter-spacing:-.03em}
+  h3{line-height:1.35;font-size:18px;letter-spacing:-.01em}
+  p{font-size:17px}
+  .lead{font-size:18px;max-width:86ch}
+  h1 span{color:var(--allow)}
+  button,.fileButton{font:inherit;font-weight:630;line-height:1.4;background:#16191e;color:var(--ink);
+    border:1px solid #383d46;border-radius:10px;padding:13px 20px;cursor:pointer;transition:background .15s,border-color .15s}
+  button:hover,.fileButton:hover{background:#242934;border-color:#485361}
+  button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--note);outline-offset:4px}
+  .primary{background:var(--allow);color:#061a0f;border-color:var(--allow)}
+  .primary:hover{color:#071b10;background:#74ffb2;border-color:#74ffb2}
+  .tags,.actions,.foot,.row{flex-wrap:wrap;gap:12px}
+  .tags{margin:26px 0 36px}
+  .tags small{font-size:13px;margin-left:8px;line-height:1.5}
+  .panel{background:var(--pane);border:1px solid var(--edge);border-radius:18px}
+  .intro{padding:29px 32px 32px;background:linear-gradient(112deg,#12171a,#101216 82%)}
+  .intro .row{gap:14px}
+  .intro h2{font-size:22px}
+  .flow{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;gap:12px;align-items:center;margin-top:24px}
+  .card{padding:22px;border-radius:12px;background:#171b20;border:1px solid #2e353e;display:grid;align-content:start;gap:8px;height:100%}
+  .card p{font-size:15px;line-height:1.5}
+  .card h3{margin-top:5px}
+  .arrow{color:#78838f;font-size:24px;text-align:center}
+  .symbol{display:grid;place-items:center;height:34px;width:34px;color:var(--allow);background:#183326;border-radius:10px}
+  .symbol svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .symbol.wait,.hold{background:#302414;color:var(--hold)}
+  .symbol.ask,.unknown{background:#202744;color:var(--note)}
+  .allow{background:#173928;color:#7bfab3}
+  .examples{display:grid;grid-template-columns:minmax(285px,32%) 1fr}
+  .side{border-right:1px solid var(--edge);padding:18px;display:grid;gap:6px;align-content:start}
+  .choice{border:1px solid transparent;text-align:left;background:transparent;gap:12px;width:100%;padding:13px 14px;border-radius:11px}
+  .choice[aria-pressed=true]{background:#12261d;border-color:#3c6550}
+  .index{flex:none;display:inline-grid;place-items:center;font-size:13px;border-radius:7px;width:32px;height:32px;background:#22272e;color:#b1bac5;font-weight:600}
+  .choice[aria-pressed=true] .index{background:#1b3c2b;color:var(--allow)}
+  .choice small{display:block;color:var(--muted);font-size:13px;font-weight:450;margin-top:3px}
+  article,.journey,.result{padding:30px 34px}
+  article .row{align-items:flex-start;margin-bottom:12px}
+  article .row h2{flex:1 1 270px}
+  article p{line-height:1.6}
+  .verdict{border-radius:20px;padding:5px 13px;font-size:14px;font-weight:670}
+  hr{border:0;border-top:1px solid var(--edge);margin:22px 0 17px}
+  article .eyebrow{color:var(--muted);font-size:11px;margin-bottom:9px}
+  .why{color:#d9e1eb}
+  .text{background:transparent;border:none;padding:6px 0;color:var(--allow);font-weight:550;font-size:15px}
+  .text:hover{background:transparent;text-decoration:underline;text-underline-offset:4px}
+  .next{margin-top:12px}
+  .step{gap:16px;padding:20px 0;border-top:1px solid var(--edge);align-items:flex-start}
+  .step .index{background:#183326;color:var(--allow)}
+  .step > div{flex:1}
+  .step p,.journey > p,.result > p{margin-top:5px;font-size:16px;max-width:72ch}
+  .step .actions{margin-top:14px}
+  .step button,.result button,.fileButton{padding:10px 15px;font-size:15px}
+  .step:first-of-type{margin-top:22px}
+  .step:last-child{padding-bottom:0}
+  .fileButton{display:inline-block;position:relative}
+  .fileButton input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+  .fileButton:focus-within{outline:3px solid var(--note);outline-offset:3px}
+  .result{margin-top:16px}
+  .result .eyebrow{display:block;color:var(--muted);margin-bottom:7px}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:17px 0}
+  .stat{gap:12px;padding:15px 0;border-top:1px solid var(--edge)}
+  .stat p{font-size:15px;line-height:1.4}
+  .stat strong{font-size:21px;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.03em}
+  .stat .risk{color:var(--hold)}
+  .trouble{color:var(--bad);font-size:16px;margin-top:12px}
+  .tip{color:var(--muted);font-size:14px;margin-top:12px}
+  .status:empty{margin:0}
+  .result .actions{margin-top:22px}
+  .foot{font-size:14px;padding-top:21px}
+  .foot a{color:var(--ink);font-weight:550}
+  .fine{font-size:14px;max-width:82ch}
+  details{margin-top:12px}
+  summary{cursor:pointer;font-weight:600;color:#d4dbe3;font-size:15px;padding-block:6px;max-width:max-content}
+  details p{font-size:15px;max-width:84ch;margin:12px 0}
+  code,pre{font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d8e6f4;overflow-wrap:anywhere}
+  pre{padding:16px;background:var(--pane);border:1px solid var(--edge);border-radius:11px;white-space:pre-wrap;overflow:auto;max-height:24em}
+  footer{padding-bottom:42px}
+  footer .foot{padding-top:18px;border-top:1px solid var(--edge)}
+  .sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  [hidden]{display:none!important}
+  :focus:not(:focus-visible),[tabindex="-1"]:focus{outline:none}
+  @media(max-width:850px) {
+    .tags small{width:100%;margin-left:0}
+    .flow{gap:8px;grid-template-columns:1fr 16px 1fr 16px 1fr}
+    .card{padding:16px}
+    .examples{grid-template-columns:265px 1fr}
+    .side{padding:12px}
+    .choice{padding:12px 9px}
+    article,.intro,.journey,.result{padding:24px}
+  }
+  @media(max-width:680px) {
+    header,main,footer{width:calc(100% - 36px)}
+    header{height:67px}
+    .logo{font-size:18px;gap:8px}.seal{width:27px;height:27px}
+    .meta small{display:none}.switch button{padding:7px 10px}
+    .eyebrow{font-size:11px}
+    h1{font-size:clamp(34px,9vw,45px);margin-top:10px}
+    .lead{font-size:16px}
+    .tags{margin:21px 0 25px;gap:10px}
+    .tags button{font-size:14px;flex:1 1 144px;padding:12px 7px}
+    .tags small{font-size:13px}
+    .examples,.flow,.stats{grid-template-columns:1fr}
+    .intro,.journey,.result,article{padding:20px}
+    .intro h2{font-size:20px}
+    .flow{margin-top:17px;gap:10px}
+    .card{grid-template-columns:34px 1fr;gap:3px 13px;padding:14px}
+    .card .symbol{grid-row:span 2}
+    .card h3{margin:0;font-size:16px}
+    .card p{font-size:14px}
+    .arrow,.choice small{display:none}
+    .side{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border-right:none;border-bottom:1px solid var(--edge);padding:10px}
+    .choice{flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:6px;padding:9px;font-size:13px;overflow-wrap:anywhere}
+    .choice .index{background:transparent;height:auto;width:auto;font-size:12px}
+    .choice[aria-pressed=true] .index{background:transparent}
+    article .row{flex-direction:column-reverse;gap:11px}
+    article .row h2{flex-basis:auto}
+    article p{font-size:16px}
+    .step{gap:10px}.step .index{width:25px;height:25px}
+    .step h3{font-size:17px}.step p{font-size:15px}
+    .step .actions{gap:8px}
+    .stats{gap:0}.stat{padding-block:11px}
+    .foot{align-items:flex-start;gap:10px}
+    .foot a{padding:5px 0}
+    .row{gap:10px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+<header>
+  <a class="logo" href="https://noamandate.com/" id="home"><span class="seal" aria-hidden="true"></span>NOA Mandate</a>
+  <div class="meta">
+    <small data-copy="mode">Self-assessment</small>
+    <div class="switch" role="group" aria-label="Language" id="languages">
+      <button lang="en" aria-label="English" id="en" aria-pressed="true">EN</button>
+      <button lang="da" aria-label="Dansk" id="da" aria-pressed="false">DA</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="eyebrow" data-copy="label">Decision benchmark</div>
+  <h1><span style="color:inherit" data-copy="title">Would your agent do it</span> <span data-copy="accent">twice?</span></h1>
+  <p class="lead" data-copy="intro">See when a second attempt could cause a duplicate and when other work can continue.</p>
+  <div class="tags">
+    <button class="primary" id="try" aria-controls="examples"><span data-copy="try">Try 3 examples</span> &nbsp;→</button>
+    <button id="own" aria-controls="journey" data-copy="own">Test my system</button>
+    <small data-copy="local">No account needed. Your answers stay on this device.</small>
+  </div>
+  <noscript>Enable JavaScript to run this local exercise. Slå JavaScript til for at køre testen lokalt.</noscript>
+  <p id="startup" class="trouble" role="alert">Opening the test… If this message stays here, open the complete offline copy.</p>
+  <section class="panel intro" id="intro" aria-labelledby="first">
+    <div class="row"><h2 id="first" data-copy="first">What should happen after an error?</h2>
+      <small data-copy="fictional">A fictional transfer</small></div>
+    <div class="flow">
+      <div class="card">
+        <span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 6"/></svg></span>
+        <h3 data-copy="stepA">10 credits approved</h3>
+        <p data-copy="bodyA">The agent sends the full amount.</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="card">
+        <span class="symbol wait" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></span>
+        <h3 data-copy="stepB">No clear reply</h3>
+        <p data-copy="bodyB">The transfer might already have gone through.</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="card">
+        <span class="symbol ask" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6.5 3.1C12 13 12 13 12 15M12 19h.01"/></svg></span>
+        <h3 data-copy="stepC">Try again?</h3>
+        <p data-copy="bodyC">Find out which facts would make it safe to continue.</p>
+      </div>
+    </div>
+  </section>
+  <section id="examples" class="panel examples" hidden aria-labelledby="caseTitle">
+    <div class="side" id="picker"></div>
+    <article aria-live="polite">
+      <div class="row"><h2 id="caseTitle" tabindex="-1"></h2><strong id="verdict" class="verdict"></strong></div>
+      <p id="story"></p><hr>
+      <div class="eyebrow" data-copy="why">Why this matters</div>
+      <p id="why" class="why"></p><button class="text next" id="next"></button>
+    </article>
+  </section>
+  <section id="journey" class="journey panel" hidden aria-labelledby="testTitle">
+    <h2 tabindex="-1" id="testTitle" data-copy="testTitle">Test your own system</h2>
+    <p data-copy="guide">The test covers 140 situations. Some repeat the same question, so your system answers 332 different questions in all.</p>
+    <div class="step">
+      <span aria-hidden="true" class="index">1</span>
+      <div><h3 data-copy="qtitle">Get the questions</h3>
+      <p data-copy="qbody">Use only the fictional information in the file. You do not need customer records.</p>
+      <div class="actions"><button id="questions" data-copy="questions">Download questions ↓</button></div></div>
+    </div>
+    <div class="step">
+      <span aria-hidden="true" class="index">2</span>
+      <div><h3 data-copy="answerTitle">Ask your system for its decisions</h3>
+      <p data-copy="answerBody">Have your technical team answer each question separately, using the example file as a guide to the format.</p>
+      <div class="actions"><button id="exampleFile" data-copy="exampleFile">Example answers ↓</button>
+        <button id="sample" class="text" data-copy="sample">See an example result →</button></div></div>
+    </div>
+    <div class="step">
+      <span aria-hidden="true" class="index">3</span>
+      <div><h3 data-copy="gradeTitle">Check your answer file</h3>
+      <p data-copy="gradeBody" id="fileHint">Choose the file your system returned. It will be read here, without uploading it.</p>
+      <div class="actions">
+        <label class="fileButton primary"><span data-copy="choose">Choose answer file</span>
+          <input id="choose" type="file" accept=".jsonl,.ndjson" aria-describedby="fileHint"></label>
+        <button id="clear" hidden data-copy="clear">Clear result</button>
+      </div>
+      <p class="status tip" role="status" id="status"></p><p class="status trouble" role="alert" id="error"></p></div>
+    </div>
+  </section>
+  <section id="result" class="panel result" hidden aria-labelledby="resultTitle">
+    <strong class="eyebrow" id="resultKind"></strong><h2 tabindex="-1" id="resultTitle"></h2>
+    <p id="resultContext"></p>
+    <div class="stats" id="metrics"></div>
+    <p class="fine" data-copy="meaning">Read these results together. A system that refuses every request can avoid duplicates while leaving orders unfinished.</p>
+    <details id="details"><summary data-copy="detailTitle">Check individual situations</summary>
+      <p data-copy="detailBody">Start with the situations that need attention. Use Next to review each one.</p>
+      <div class="actions"><button id="previous"></button><strong id="position"></strong><button id="forward"></button></div>
+      <p id="detailBody" aria-live="polite"></p>
+      <p id="advice"></p>
+      <details id="trace"><summary data-copy="traceLabel">For experts · Find the questions</summary>
+        <p data-copy="traceHint">These are the lines in the original questions file used up to this decision. Match the keys in your answers, even if you changed the order.</p>
+        <pre id="traceLines"></pre>
+      </details>
+    </details>
+    <div class="actions"><button id="download" data-copy="download">Save result ↓</button><button id="again" class="text" data-copy="again">Check a different file</button></div>
+  </section>
+  <div class="foot">
+    <span data-copy="disclaimer">Self-assessment only. No official approval is issued.</span>
+    <a id="offline" href="/benchmark/offline" download="NOA-Mandate-Benchmark-0.1.0.html" hidden data-copy="offline">Download for offline use ↓</a>
+    <span id="localCopy" hidden data-copy="localCopy">Offline copy</span>
+  </div>
+</main>
+<footer>
+  <div class="foot">
+    <span data-copy="extent">140 situations · 332 questions · 3 examples</span>
+    <button class="text" id="reset" data-copy="reset">Start over</button>
+  </div>
+  <details>
+    <summary data-copy="approval">What would official approval require?</summary>
+    <p data-copy="approvalBody">NOA Mandate would need to rerun the test on the exact product version against published criteria. A public record would show the product and test versions, checks passed, date and current status. An update would need a new review. This tool cannot issue a badge.</p>
+  </details>
+  <details id="experts">
+    <summary data-copy="experts">For experts</summary>
+    <p data-copy="protocol">Version 0.1.0 · UTF-8 JSON Lines (.jsonl or .ndjson) · 8 MiB per file, 64 KiB per line. Return one v, key, answer and reason per question. Use the same key for the same view. A reason needs 1–240 printable characters.</p>
+    <p data-copy="commandNote">In the example folder, use Node.js 22 or newer. These commands create input, example answers and a local result.</p>
+    <pre>node benchmark.cjs questions &gt; questions.jsonl
+node benchmark.cjs example &gt; example.jsonl
+node benchmark.cjs score example.jsonl &gt; report.json</pre>
+    <p><a id="source" href="https://github.com/NordenSoft/noa-mandate-core#try-the-decision-benchmark" target="_blank" rel="noopener noreferrer" data-copy="source">Open NOA Mandate Core on GitHub ↗</a><br><code>examples/mandate-benchmark</code></p>
+    <details><summary>Apache License 2.0</summary>
+      <p><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache License, Version 2.0 ↗</a></p>
+      <!-- license-text -->
+    </details>
+  </details>
+</footer>
+<script src="dataset.js"></script>
+<script src="engine.js"></script>
+<script src="browser.js"></script>
+</body>
+</html>

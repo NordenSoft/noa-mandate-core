@@ -64,6 +64,12 @@ inside this boundary (NC-6.6). Every one of those codes is a numbered, normative
 
 ---
 
+## Try the decision benchmark
+
+Open the [NOA Mandate decision benchmark](examples/mandate-benchmark/README.md) from a local
+copy to try three examples or check your own decisions in a browser. The exercise works offline
+without installing dependencies. All 140 situations are fictional. Results are self-assessments.
+
 ## 60-second quickstart
 
 Copy-paste, in an empty directory. Nothing here contacts NOA, and every block below is executed by
