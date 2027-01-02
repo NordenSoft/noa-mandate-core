@@ -1,7 +1,13 @@
 # Examples
 
-Illustrative, runnable examples of the receipt organ. They import the built library, so build
-first:
+## Decision benchmark
+
+Open [the decision benchmark](mandate-benchmark/README.md) for a browser exercise with three
+examples, a downloadable question set and a local scorer. No build is needed for this example.
+
+## Receipt examples
+
+The following examples import the built library. Build it before running them.
 
 ```bash
 npm install && npm run build

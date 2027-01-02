@@ -1,0 +1,11 @@
+{
+  "name": "noa-mandate-benchmark-example",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "license": "Apache-2.0",
+  "description": "Offline NOA Mandate decision benchmark example",
+  "scripts": {
+    "test": "node --test benchmark.test.cjs"
+  }
+}
